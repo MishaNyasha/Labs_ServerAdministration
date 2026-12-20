@@ -1,0 +1,11 @@
+[Unit]
+Description=Ежедневный запуск backup.service в 02:17
+
+[Timer]
+OnCalendar=*-*-* 02:17:00
+Persistent=true
+RandomizedDelaySec=120s
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target

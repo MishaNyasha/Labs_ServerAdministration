@@ -1,0 +1,25 @@
+// x86_64-специфичные пробы page fault (tracepoints exceptions:*).
+// Подключается exporter.py только на x86_64 вместе с базовым probes.bt;
+// на других архитектурах bpftrace запускается без этого файла.
+
+tracepoint:exceptions:page_fault_user
+{
+    @pf_user_total = count();
+}
+
+tracepoint:exceptions:page_fault_kernel
+{
+    @pf_kernel_total = count();
+}
+
+interval:s:1
+{
+    print(@pf_user_total);
+    print(@pf_kernel_total);
+}
+
+END
+{
+    print(@pf_user_total);
+    print(@pf_kernel_total);
+}

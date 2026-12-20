@@ -1,0 +1,9 @@
+# /etc/cron.d/backup
+# Запуск каждые 2 часа в 17-ю минуту от имени пользователя backup.
+# Файл должен принадлежать root и иметь права 644.
+# Каталог /var/log/backup должен принадлежать backup (см. README).
+# Пути /srv/data и сеть 192.168.1.0/24 — примеры, поправьте под себя.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+17 */2 * * * backup set -a; . /etc/backup.env; set +a; exec /opt/lab1/backup.sh /srv/data 192.168.1.0/24 >> /var/log/backup/backup.log 2>&1

@@ -1,0 +1,17 @@
+# /etc/vsftpd.conf — минимальный пример сервера, принимающего архивы
+listen=YES
+listen_ipv6=NO
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+local_umask=022
+chroot_local_user=YES
+allow_writeable_chroot=YES
+pasv_enable=YES
+pasv_min_port=50000
+pasv_max_port=50100
+
+# Подготовка пользователя и каталога приёма:
+#   useradd -m -s /bin/bash backup
+#   passwd backup
+#   mkdir -p /home/backup/incoming && chown backup:backup /home/backup/incoming

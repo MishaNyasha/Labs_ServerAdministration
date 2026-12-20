@@ -1,0 +1,15 @@
+[Unit]
+Description=Снимок каталога и выгрузка архива на FTP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/backup.env
+User=backup
+Group=backup
+# PrivateTmp не включаем: при отказе FTP архив переносится в /var/tmp ($ARCHIVE_KEEP_DIR).
+NoNewPrivileges=yes
+ExecStart=/opt/lab1/backup.sh /srv/data 192.168.1.0/24
+StandardOutput=journal
+StandardError=journal
